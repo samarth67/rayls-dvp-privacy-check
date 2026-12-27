@@ -1,0 +1,1331 @@
+{
+ "script": "dvp_privacy_check.py",
+ "version": "1.0",
+ "commit": "ed8863885c8ed5d5d317d47a34c063907192687a",
+ "started_utc": "2026-12-26 14:26:23",
+ "files": {
+  "DvpTeleport.sol": {
+   "path": "Enygma/Enygma-DVP/DvpTeleport.sol",
+   "sha256": "95968bbf5174db1ddb32f3d98beb17903ab870e2a19ecce77397c2d5119b13cf",
+   "bytes": 3880
+  },
+  "IDvp.sol": {
+   "path": "interfaces/IDvp.sol",
+   "sha256": "af8f8780055dcb8031cd5f9b5cce5ef5452eb428f187f59d7841298e71335f52",
+   "bytes": 13177
+  },
+  "IEnygmaCoinVault.sol": {
+   "path": "interfaces/IEnygmaCoinVault.sol",
+   "sha256": "3419c651d64ff0f1454479326c6ecd4e046dbe17bb6bb9cf1f6bbc0500992342",
+   "bytes": 724
+  },
+  "Dvp.sol": {
+   "path": "Enygma/Enygma-DVP/Dvp.sol",
+   "sha256": "7cf2fa63947e3ccdcdceb67ad85dfd295db07f1dba2bcf31614742e2712d4bf9",
+   "bytes": 45896
+  },
+  "EnygmaPNEvents.sol": {
+   "path": "Enygma/Enygma-Payments/EnygmaPNEvents.sol",
+   "sha256": "a89379d045a812653ce2cf13d7826e0e9c9082444078c34baa3a2572127c7404",
+   "bytes": 15639
+  }
+ },
+ "events": {
+  "DvpTeleport.sol": [
+   {
+    "event": "ERCDvpBalanceUpdated",
+    "params": [
+     {
+      "type": "bytes",
+      "name": "encryptedMessage",
+      "indexed": false,
+      "class": "opaque"
+     }
+    ]
+   },
+   {
+    "event": "SwapInitiated",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "sharedId",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "bytes",
+      "name": "encryptedData",
+      "indexed": false,
+      "class": "opaque"
+     },
+     {
+      "type": "bytes",
+      "name": "ctxt",
+      "indexed": false,
+      "class": "opaque"
+     },
+     {
+      "type": "uint256",
+      "name": "responderCommitment",
+      "indexed": false,
+      "class": "opaque"
+     },
+     {
+      "type": "uint256",
+      "name": "expiresAt",
+      "indexed": false,
+      "class": "identifier"
+     }
+    ]
+   },
+   {
+    "event": "SwapCompleted",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "sharedId",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "bytes",
+      "name": "encryptedData",
+      "indexed": false,
+      "class": "opaque"
+     }
+    ]
+   },
+   {
+    "event": "SwapCancelled",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "sharedId",
+      "indexed": true,
+      "class": "identifier"
+     }
+    ]
+   },
+   {
+    "event": "SwapTimedOut",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "sharedId",
+      "indexed": true,
+      "class": "identifier"
+     }
+    ]
+   },
+   {
+    "event": "Commitments",
+    "params": [
+     {
+      "type": "address",
+      "name": "tokenAddress",
+      "indexed": true,
+      "class": "address"
+     },
+     {
+      "type": "uint256",
+      "name": "tokenType",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "treeNumber",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256[]",
+      "name": "commitments",
+      "indexed": false,
+      "class": "opaque"
+     }
+    ]
+   },
+   {
+    "event": "Nullifiers",
+    "params": [
+     {
+      "type": "address",
+      "name": "tokenAddress",
+      "indexed": true,
+      "class": "address"
+     },
+     {
+      "type": "uint256",
+      "name": "tokenType",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256[]",
+      "name": "nullifiers",
+      "indexed": false,
+      "class": "opaque"
+     }
+    ]
+   }
+  ],
+  "IDvp.sol": [
+   {
+    "event": "VerifyOwnershipReceipt",
+    "params": [
+     {
+      "type": "uint256",
+      "name": "challenge",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "assetId",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "tokenId",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "amountOrOne",
+      "indexed": false,
+      "class": "amount-like"
+     },
+     {
+      "type": "address",
+      "name": "assetAddress",
+      "indexed": false,
+      "class": "address"
+     },
+     {
+      "type": "address",
+      "name": "senderAddress",
+      "indexed": false,
+      "class": "address"
+     }
+    ]
+   },
+   {
+    "event": "CoinLocked",
+    "params": [
+     {
+      "type": "uint256",
+      "name": "assetId",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "treeNumber",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "nullifier",
+      "indexed": true,
+      "class": "opaque"
+     }
+    ]
+   },
+   {
+    "event": "CoinUnlocked",
+    "params": [
+     {
+      "type": "uint256",
+      "name": "assetId",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "treeNumber",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "nullifier",
+      "indexed": true,
+      "class": "opaque"
+     }
+    ]
+   },
+   {
+    "event": "TokenAddedToGroup",
+    "params": [
+     {
+      "type": "uint256",
+      "name": "vaultId",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "tokenUniqueId",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "groupId",
+      "indexed": true,
+      "class": "identifier"
+     }
+    ]
+   },
+   {
+    "event": "VaultAddedToGroup",
+    "params": [
+     {
+      "type": "uint256",
+      "name": "vaultId",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "groupId",
+      "indexed": true,
+      "class": "identifier"
+     }
+    ]
+   },
+   {
+    "event": "BrokerRegistered",
+    "params": [
+     {
+      "type": "uint256",
+      "name": "vaultId",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "blindedBrokerPublicKey",
+      "indexed": true,
+      "class": "opaque"
+     }
+    ]
+   },
+   {
+    "event": "LegitBrokerReceipt",
+    "params": [
+     {
+      "type": "uint256",
+      "name": "beacon",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "blindedBrokerPublicKey",
+      "indexed": true,
+      "class": "opaque"
+     }
+    ]
+   },
+   {
+    "event": "PendingProofAddedToVault",
+    "params": [
+     {
+      "type": "uint256",
+      "name": "vaultId",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "groupId",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "targetReceiptId",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "IDvp.ProofReceipt",
+      "name": "pendingProof",
+      "indexed": false,
+      "class": "opaque"
+     }
+    ]
+   },
+   {
+    "event": "Settled",
+    "params": [
+     {
+      "type": "uint256",
+      "name": "receiptId1",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "receiptId2",
+      "indexed": true,
+      "class": "identifier"
+     }
+    ]
+   },
+   {
+    "event": "AuditorRegistered",
+    "params": [
+     {
+      "type": "uint256",
+      "name": "onchainId",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "offchainId",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "groupId",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256[2]",
+      "name": "publicKey",
+      "indexed": false,
+      "class": "opaque"
+     }
+    ]
+   },
+   {
+    "event": "AuditorUnregistered",
+    "params": [
+     {
+      "type": "uint256",
+      "name": "onchainId",
+      "indexed": true,
+      "class": "identifier"
+     }
+    ]
+   }
+  ],
+  "IEnygmaCoinVault.sol": [
+   {
+    "event": "Commitment",
+    "params": [
+     {
+      "type": "uint256",
+      "name": "vaultId",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "commitment",
+      "indexed": false,
+      "class": "opaque"
+     }
+    ]
+   },
+   {
+    "event": "Nullifiers",
+    "params": [
+     {
+      "type": "uint256",
+      "name": "vaultId",
+      "indexed": true,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256[]",
+      "name": "nullifiers",
+      "indexed": false,
+      "class": "opaque"
+     }
+    ]
+   }
+  ],
+  "EnygmaPNEvents.sol": [
+   {
+    "event": "EnygmaMint",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_resourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "address",
+      "name": "_to",
+      "indexed": false,
+      "class": "address"
+     },
+     {
+      "type": "uint256",
+      "name": "_amount",
+      "indexed": false,
+      "class": "amount-like"
+     }
+    ]
+   },
+   {
+    "event": "EnygmaBurn",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_resourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "address",
+      "name": "_from",
+      "indexed": false,
+      "class": "address"
+     },
+     {
+      "type": "uint256",
+      "name": "_amount",
+      "indexed": false,
+      "class": "amount-like"
+     }
+    ]
+   },
+   {
+    "event": "EnygmaCreation",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_resourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_initialSupply",
+      "indexed": false,
+      "class": "amount-like"
+     }
+    ]
+   },
+   {
+    "event": "EnygmaSendTransferPNH",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_resourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256[]",
+      "name": "_value",
+      "indexed": false,
+      "class": "amount-like"
+     },
+     {
+      "type": "uint256[]",
+      "name": "_toChainId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "address[]",
+      "name": "_to",
+      "indexed": false,
+      "class": "address"
+     },
+     {
+      "type": "address",
+      "name": "_from",
+      "indexed": false,
+      "class": "address"
+     },
+     {
+      "type": "bytes32",
+      "name": "_referenceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "SharedObjects.EnygmaProgramData[][]",
+      "name": "_programData",
+      "indexed": false,
+      "class": "identifier"
+     }
+    ]
+   },
+   {
+    "event": "EnygmaRevertMint",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_resourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_amount",
+      "indexed": false,
+      "class": "amount-like"
+     },
+     {
+      "type": "address",
+      "name": "_to",
+      "indexed": false,
+      "class": "address"
+     },
+     {
+      "type": "string",
+      "name": "_reason",
+      "indexed": false,
+      "class": "identifier"
+     }
+    ]
+   },
+   {
+    "event": "EnygmaDepositToDvp",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_resourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "amount",
+      "indexed": false,
+      "class": "amount-like"
+     },
+     {
+      "type": "address",
+      "name": "_from",
+      "indexed": false,
+      "class": "address"
+     },
+     {
+      "type": "bytes32",
+      "name": "_referenceId",
+      "indexed": false,
+      "class": "identifier"
+     }
+    ]
+   },
+   {
+    "event": "EnygmaWithdrawFromDvp",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_resourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "amount",
+      "indexed": false,
+      "class": "amount-like"
+     },
+     {
+      "type": "address",
+      "name": "_to",
+      "indexed": false,
+      "class": "address"
+     },
+     {
+      "type": "bytes32",
+      "name": "_referenceId",
+      "indexed": false,
+      "class": "identifier"
+     }
+    ]
+   },
+   {
+    "event": "EnygmaSwapWithDvpForERC721",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_resourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_nftId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "bytes32",
+      "name": "_nftResourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_enygmaAmount",
+      "indexed": false,
+      "class": "amount-like"
+     },
+     {
+      "type": "address",
+      "name": "_from",
+      "indexed": false,
+      "class": "address"
+     },
+     {
+      "type": "uint256",
+      "name": "_destChainId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "bytes32",
+      "name": "_sharedId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint64",
+      "name": "_validityTime",
+      "indexed": false,
+      "class": "identifier"
+     }
+    ]
+   },
+   {
+    "event": "EnygmaSwapWithDvpForERC1155",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_resourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_nftId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "bytes32",
+      "name": "_nftResourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_nftAmountOrOne",
+      "indexed": false,
+      "class": "amount-like"
+     },
+     {
+      "type": "uint256",
+      "name": "_enygmaAmount",
+      "indexed": false,
+      "class": "amount-like"
+     },
+     {
+      "type": "address",
+      "name": "_from",
+      "indexed": false,
+      "class": "address"
+     },
+     {
+      "type": "uint256",
+      "name": "_destChainId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "bytes32",
+      "name": "_sharedId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint64",
+      "name": "_validityTime",
+      "indexed": false,
+      "class": "identifier"
+     }
+    ]
+   },
+   {
+    "event": "Dvp721Creation",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_resourceId",
+      "indexed": false,
+      "class": "identifier"
+     }
+    ]
+   },
+   {
+    "event": "Dvp721Burn",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_resourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_nftId",
+      "indexed": false,
+      "class": "identifier"
+     }
+    ]
+   },
+   {
+    "event": "Dvp721Mint",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_resourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_nftId",
+      "indexed": false,
+      "class": "identifier"
+     }
+    ]
+   },
+   {
+    "event": "Dvp721DepositIntoDvp",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_resourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_nftId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "address",
+      "name": "from",
+      "indexed": false,
+      "class": "address"
+     }
+    ]
+   },
+   {
+    "event": "Dvp721WithdrawFromDvp",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_resourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_nftId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "address",
+      "name": "owner",
+      "indexed": false,
+      "class": "address"
+     }
+    ]
+   },
+   {
+    "event": "Dvp721SwapForEnygma",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_nftResourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_nftId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_enygmaAmount",
+      "indexed": false,
+      "class": "amount-like"
+     },
+     {
+      "type": "bytes32",
+      "name": "_enygmaResourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "address",
+      "name": "_from",
+      "indexed": false,
+      "class": "address"
+     },
+     {
+      "type": "uint256",
+      "name": "_destChainId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "bytes32",
+      "name": "_sharedId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint64",
+      "name": "_validityTime",
+      "indexed": false,
+      "class": "identifier"
+     }
+    ]
+   },
+   {
+    "event": "Dvp721SwapCompleted",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_resourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_nftId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_destinationChainId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "address",
+      "name": "_destinationOwner",
+      "indexed": false,
+      "class": "address"
+     }
+    ]
+   },
+   {
+    "event": "Dvp1155Creation",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_resourceId",
+      "indexed": false,
+      "class": "identifier"
+     }
+    ]
+   },
+   {
+    "event": "Dvp1155Burn",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_resourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "address",
+      "name": "_to",
+      "indexed": false,
+      "class": "address"
+     },
+     {
+      "type": "uint256",
+      "name": "_tokenId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_value",
+      "indexed": false,
+      "class": "amount-like"
+     }
+    ]
+   },
+   {
+    "event": "Dvp1155Mint",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_resourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_tokenId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_value",
+      "indexed": false,
+      "class": "amount-like"
+     },
+     {
+      "type": "bytes",
+      "name": "data",
+      "indexed": false,
+      "class": "identifier"
+     }
+    ]
+   },
+   {
+    "event": "Dvp1155DepositIntoDvp",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_resourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_tokenId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "address",
+      "name": "from",
+      "indexed": false,
+      "class": "address"
+     },
+     {
+      "type": "uint256",
+      "name": "_value",
+      "indexed": false,
+      "class": "amount-like"
+     },
+     {
+      "type": "bytes",
+      "name": "data",
+      "indexed": false,
+      "class": "identifier"
+     }
+    ]
+   },
+   {
+    "event": "Dvp1155WithdrawFromDvp",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_resourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_tokenId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_value",
+      "indexed": false,
+      "class": "amount-like"
+     },
+     {
+      "type": "bytes",
+      "name": "data",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "address",
+      "name": "owner",
+      "indexed": false,
+      "class": "address"
+     }
+    ]
+   },
+   {
+    "event": "Dvp1155SwapForEnygma",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_tokenResourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_tokenId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_tokenValue",
+      "indexed": false,
+      "class": "amount-like"
+     },
+     {
+      "type": "bytes",
+      "name": "_tokenData",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_enygmaAmount",
+      "indexed": false,
+      "class": "amount-like"
+     },
+     {
+      "type": "bytes32",
+      "name": "_enygmaResourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "address",
+      "name": "from",
+      "indexed": false,
+      "class": "address"
+     },
+     {
+      "type": "uint256",
+      "name": "_destChainId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "bytes32",
+      "name": "_sharedId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint64",
+      "name": "_validityTime",
+      "indexed": false,
+      "class": "identifier"
+     }
+    ]
+   },
+   {
+    "event": "Dvp1155SwapCompleted",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_resourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_tokenId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_destinationChainId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "address",
+      "name": "_destinationOwner",
+      "indexed": false,
+      "class": "address"
+     }
+    ]
+   },
+   {
+    "event": "DvpSwapCancelled",
+    "params": [
+     {
+      "type": "bytes32",
+      "name": "_sharedId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_destChainId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "bytes32",
+      "name": "_tokenInResourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_tokenInAmount",
+      "indexed": false,
+      "class": "amount-like"
+     },
+     {
+      "type": "uint256",
+      "name": "_tokenInId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "SharedObjects.ErcStandard",
+      "name": "_tokenInStandard",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "bytes32",
+      "name": "_tokenOutResourceId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "uint256",
+      "name": "_tokenOutAmount",
+      "indexed": false,
+      "class": "amount-like"
+     },
+     {
+      "type": "uint256",
+      "name": "_tokenOutId",
+      "indexed": false,
+      "class": "identifier"
+     },
+     {
+      "type": "SharedObjects.ErcStandard",
+      "name": "_tokenOutStandard",
+      "indexed": false,
+      "class": "identifier"
+     }
+    ]
+   }
+  ]
+ },
+ "event_summary": {
+  "shared hub swap events": {
+   "events": 20,
+   "amount_like_params": [
+    "IDvp.sol:VerifyOwnershipReceipt.amountOrOne"
+   ]
+  },
+  "privacy node events": {
+   "events": 24,
+   "amount_like_params": [
+    "EnygmaPNEvents.sol:EnygmaMint._amount",
+    "EnygmaPNEvents.sol:EnygmaBurn._amount",
+    "EnygmaPNEvents.sol:EnygmaCreation._initialSupply",
+    "EnygmaPNEvents.sol:EnygmaSendTransferPNH._value",
+    "EnygmaPNEvents.sol:EnygmaRevertMint._amount",
+    "EnygmaPNEvents.sol:EnygmaDepositToDvp.amount",
+    "EnygmaPNEvents.sol:EnygmaWithdrawFromDvp.amount",
+    "EnygmaPNEvents.sol:EnygmaSwapWithDvpForERC721._enygmaAmount",
+    "EnygmaPNEvents.sol:EnygmaSwapWithDvpForERC1155._nftAmountOrOne",
+    "EnygmaPNEvents.sol:EnygmaSwapWithDvpForERC1155._enygmaAmount",
+    "EnygmaPNEvents.sol:Dvp721SwapForEnygma._enygmaAmount",
+    "EnygmaPNEvents.sol:Dvp1155Burn._value",
+    "EnygmaPNEvents.sol:Dvp1155Mint._value",
+    "EnygmaPNEvents.sol:Dvp1155DepositIntoDvp._value",
+    "EnygmaPNEvents.sol:Dvp1155WithdrawFromDvp._value",
+    "EnygmaPNEvents.sol:Dvp1155SwapForEnygma._tokenValue",
+    "EnygmaPNEvents.sol:Dvp1155SwapForEnygma._enygmaAmount",
+    "EnygmaPNEvents.sol:DvpSwapCancelled._tokenInAmount",
+    "EnygmaPNEvents.sol:DvpSwapCancelled._tokenOutAmount"
+   ]
+  }
+ },
+ "dvp_calls": {
+  "try_catch_in_file": 0,
+  "initiateSwap": {
+   "counts": {
+    "checkReceiptConditions": 1,
+    "lockCoin": 1,
+    "emitSwapInitiated": 1,
+    "status = SwapStatus.Pending": 1
+   },
+   "order": [
+    "checkReceiptConditions",
+    "lockCoin",
+    "status = SwapStatus.Pending",
+    "emitSwapInitiated"
+   ]
+  },
+  "completeSwap": {
+   "counts": {
+    "unlockCoin": 1,
+    "status = SwapStatus.Completed": 1,
+    "_settleOnGroupPair": 1,
+    "emitSwapCompleted": 1
+   },
+   "order": [
+    "unlockCoin",
+    "status = SwapStatus.Completed",
+    "_settleOnGroupPair",
+    "emitSwapCompleted"
+   ]
+  },
+  "_settleOnGroupPair": {
+   "counts": {
+    "isMemberFromProofReceipt": 2,
+    "checkReceiptConditions": 1,
+    "insertCommitmentsFromReceipt": 2,
+    "nullifyFromReceipt": 2,
+    "emit Settled": 1
+   },
+   "order": [
+    "isMemberFromProofReceipt",
+    "isMemberFromProofReceipt",
+    "checkReceiptConditions",
+    "insertCommitmentsFromReceipt",
+    "insertCommitmentsFromReceipt",
+    "nullifyFromReceipt",
+    "nullifyFromReceipt",
+    "emit Settled"
+   ]
+  }
+ },
+ "public_chain": {
+  "chainId": 72957,
+  "head": 17251404,
+  "block": 17251394,
+  "hash": "0x268558aa647f06fc93080fba7345419fab13a2c5f41bd22c61d4bf0a775a8632",
+  "holder_short": "0xD19A5e...B0D2",
+  "balance_raw": 24912763712
+ }
+}
